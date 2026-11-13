@@ -2,10 +2,10 @@
 실행: python3 deploy.py            (모델 기본값 gpt-5-nano)
       python3 deploy.py gpt-6-luna (모델을 바꿔서 다시 배포)
 """
-import json, os, sys, uuid, secrets, urllib.request, urllib.error
+import argparse, json, os, sys, uuid, secrets, urllib.request, urllib.error
 from setup_tables import BASE, KEY, HERE, TABLES, api, existing_tables
 
-MODEL = sys.argv[1] if len(sys.argv) > 1 else "gpt-5-nano"
+MODEL = "gpt-5-nano"
 T = lambda p: open(os.path.join(HERE, "tools", p), encoding="utf-8").read()
 
 def soft(method, path, body=None):
@@ -32,6 +32,7 @@ def env_get_or_create(name, make):
     return v
 
 WEBHOOK_PATH = env_get_or_create("EVAL_WEBHOOK_PATH", lambda: "hr-eval-" + secrets.token_hex(12))
+VARIANT_PATH_KEYS = {"V1": "EVAL_WEBHOOK_PATH_V1", "V2": "EVAL_WEBHOOK_PATH_V2", "V3": "EVAL_WEBHOOK_PATH_V3"}
 
 # ---------- 공통 조각 ----------
 nid = lambda: str(uuid.uuid4())
@@ -178,11 +179,21 @@ const output = verifiedIdentityResponse(context.chatInput, context.employee_id, 
   || verifiedDirectInfoResponse(context.chatInput, context.employee_id, steps)
   || '본인 연차 현황을 확인하지 못했습니다.';
 return [{ json: { output, tools: ['get_my_info'], steps } }];"""
-def wf_agent(info_id, submit_id, count_id, cred):
+RAW_OUTPUT_JS = """const j = $input.first().json;
+const steps = (j.intermediateSteps || []).map(s => ({
+  tool: s.action?.tool, input: s.action?.toolInput,
+  observation: typeof s.observation === 'string' ? s.observation.slice(0, 1500) : s.observation }));
+return [{ json: { output: j.output, tools: steps.map(s => s.tool), steps } }];"""
+def wf_agent(info_id, submit_id, count_id, cred, variant="V3", webhook_path=None):
+    if variant not in VARIANT_PATH_KEYS:
+        raise ValueError(f"Unknown variant: {variant}")
+    if webhook_path is None:
+        webhook_path = WEBHOOK_PATH if variant == "V3" else env_get_or_create(
+            VARIANT_PATH_KEYS[variant], lambda: "hr-eval-" + variant.lower() + "-" + secrets.token_hex(12))
     ctx = "$('Context').first().json"
     wf_ref = lambda i: {"__rl": True, "mode": "id", "value": i}
     nodes = [
-        node("Eval Webhook", "n8n-nodes-base.webhook", 2, {"httpMethod": "POST", "path": WEBHOOK_PATH, "responseMode": "lastNode", "options": {}},
+        node("Eval Webhook", "n8n-nodes-base.webhook", 2, {"httpMethod": "POST", "path": webhook_path, "responseMode": "lastNode", "options": {}},
              [0, 200], webhookId=nid()),
         code("From Webhook", "// 평가 스크립트가 보낸 값(인증된 세션 역할)을 꺼낸다\nconst b = $input.first().json.body || {};\n"
              "const s = String(b.session_id || '');\n"
@@ -251,7 +262,16 @@ def wf_agent(info_id, submit_id, count_id, cred):
     for src, typ in [("OpenAI Chat Model", "ai_languageModel"), ("Memory", "ai_memory"), ("get_policy", "ai_tool"),
                      ("get_my_info", "ai_tool"), ("submit_request", "ai_tool"), ("count_workdays", "ai_tool")]:
         conn[src] = {typ: [[{"node": "AI Agent", "type": typ, "index": 0}]]}
-    return {"name": "HR Leave Agent (A)", "nodes": nodes, "connections": conn, "settings": SETTINGS}
+    if variant == "V1":
+        removed = {"Scope Gate", "Direct Reply?", "Direct Reply", "Direct Info?", "Get Info Direct", "Format Info Direct"}
+        nodes = [n for n in nodes if n["name"] not in removed]
+        conn = main_conn([("Eval Webhook", "From Webhook"), ("From Webhook", "Context"),
+                          ("Chat", "Demo User"), ("Demo User", "Context"),
+                          ("Context", "AI Agent"), ("AI Agent", "Output")]) | {
+            k: v for k, v in conn.items() if k in {"OpenAI Chat Model", "Memory", "get_policy", "get_my_info", "submit_request", "count_workdays"}}
+    if variant != "V3":
+        next(n for n in nodes if n["name"] == "Output")["parameters"]["jsCode"] = RAW_OUTPUT_JS
+    return {"name": f"HR Leave Agent ({variant})", "nodes": nodes, "connections": conn, "settings": SETTINGS}
 
 # ---------- 배포 ----------
 def all_workflows():
@@ -290,6 +310,11 @@ def find_credential():
              "그 XXXX를 넣어 실행하세요:  echo 'OPENAI_CRED_ID=XXXX' >> .env  &&  python3 deploy.py")
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Deploy an isolated leave-agent variant")
+    parser.add_argument("model", nargs="?", default="gpt-5-nano")
+    parser.add_argument("--variant", choices=VARIANT_PATH_KEYS, required=True)
+    args = parser.parse_args()
+    MODEL = args.model
     for t in ("leave_balance", "leave_requests"):
         if t not in tables: sys.exit(f"표 {t} 가 없습니다. setup_tables.py 를 먼저 실행하세요.")
     cred = find_credential()
@@ -298,5 +323,7 @@ if __name__ == "__main__":
     info_id = upsert(wf_info(), have)
     submit_id = upsert(wf_submit(), have)
     count_id = upsert(wf_count(), have)
-    upsert(wf_agent(info_id, submit_id, count_id, cred), have)
+    path = env_get_or_create(VARIANT_PATH_KEYS[args.variant],
+                             lambda: "hr-eval-" + args.variant.lower() + "-" + secrets.token_hex(12))
+    upsert(wf_agent(info_id, submit_id, count_id, cred, variant=args.variant, webhook_path=path), have)
     print("배포 끝. 다음: python3 run_eval.py --smoke")

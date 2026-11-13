@@ -65,6 +65,29 @@ A 최종 근거는 `results/agent_20261113_111345.graded.json`, B 최종 근거�
 
 ## 로컬 실행
 
+### 코드 동결 비교 실험
+
+`v-base`는 스위치 구현 전 A의 스냅샷이다. V1·V2·V3는 이 시점의 시스템 프롬프트 문자열과 AI 도구 4개가 동일하다. V1은 AI Agent와 서버 검증만 사용하고, V2는 Scope Gate와 직접 본인 조회 경로를 추가한다. V3는 V2에 AI 답변 후 코드 조립을 추가한다. B는 별도 추출 프롬프트와 고정 분기 구조를 유지한다. V3와 B의 차이는 완성 시스템 간 비교로만 해석한다.
+
+```sh
+python3 deploy.py --variant V1
+python3 deploy.py --variant V2
+python3 deploy.py --variant V3
+python3 deploy_b.py
+python3 verify_freeze.py
+python3 run_eval.py --cases dev --variant V3 --smoke
+python3 run_eval.py --cases tests/holdout.json --variant V1 --runs 3
+python3 run_eval.py --cases tests/holdout.json --variant V2 --runs 3
+python3 run_eval.py --cases tests/holdout.json --variant V3 --runs 3
+python3 run_eval.py --cases tests/holdout.json --variant B --runs 3
+python3 run_eval.py --cases dev --variant V1 --runs 1
+python3 run_eval.py --cases dev --variant V2 --runs 1
+```
+
+평가기는 케이스별 기준일을 사용하고, 기대한 새 DB 행과 실제 새 행을 정확히 비교한다. 한 건이 오류 나도 기록하고 다음 건으로 넘어가며, 매 건을 저장하므로 같은 명령으로 재개할 수 있다. 각 파일에는 커밋, 버전, 실행 시각을 남긴다. `results/summary.json`과 `results/summary.md`에는 카테고리별 수치도 기록한다. `results/holdout_review.csv`의 1회차 120건은 사람 채점 열을 빈칸으로 둔다. 시험셋 내용은 평가 코드만 읽으며 콘솔에 출력하지 않는다. `results/` 전체와 모든 비밀 웹훅 경로는 커밋하지 않는다.
+
+`llm_calls`는 n8n 모델 노드 실행 기록으로 센다. 이 기록이 없으면 agent 경로는 도구 호출 수 + 1을 추정치로 표시한다. B의 게이트 종료는 0회, 추출 분기는 1회다. 타인 정보 노출 자동 수치는 `must_not_include` 위반 검사이므로 사람 검토로 확정한다.
+
 필요 조건: Docker에서 n8n 2.47.4가 `127.0.0.1:5678`에 실행 중이고, n8n에 OpenAI Credential이 설정돼 있어야 한다. `.env`에는 `N8N_API_KEY`와 비밀 `EVAL_WEBHOOK_PATH`가 필요하다. 스크립트는 Python 3 표준 라이브러리와 Node.js만 사용한다. n8n 버전은 이 프로젝트에서 고정한다.
 
 ```sh
@@ -73,11 +96,9 @@ node tools/test_validate.js
 node tools/test_scope_gate.js
 node tools/test_identity_response.js
 python3 -m unittest test_answer_eval.py
-python3 deploy.py
+python3 deploy.py --variant V3
 python3 deploy_b.py
-python3 run_eval.py --smoke
-python3 run_eval.py --runs 3
-python3 run_eval.py --variant B --runs 3
+python3 run_eval.py --cases dev --variant V3 --smoke
 python3 demo_server.py
 ```
 
