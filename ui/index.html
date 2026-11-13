@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HR 연차 도우미 · 데모</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div><span class="eyebrow">PORTFOLIO DEMO</span><h1>HR 연차 도우미</h1></div>
+      <div class="top-controls"><span class="date-note">가상 데이터 · 기준일 2026-11-16</span><label>직원 선택 <select id="employee">
+        <option value="E001">E001 · 김민준</option><option value="E002">E002 · 이서연</option>
+        <option value="E003">E003 · 박지훈</option><option value="E004">E004 · 최유나</option>
+        <option value="E005">E005 · 정우성</option>
+      </select></label></div>
+    </header>
+    <main class="layout">
+      <section class="chat-panel" aria-label="연차 채팅">
+        <div class="panel-heading"><div><span class="panel-kicker">CHAT</span><h2>연차를 물어봐</h2></div><span class="status-pill"><i></i> 로컬 데모</span></div>
+        <div id="messages" class="messages" aria-live="polite">
+          <div class="message assistant">안녕! 본인의 연차 현황을 조회하거나 연차를 신청할 수 있어. 날짜가 애매하면 먼저 확인할게.</div>
+        </div>
+        <div class="suggestions"><button type="button" data-prompt="내 연차 몇 개 남았어?">내 연차 보기</button><button type="button" data-prompt="다음 주 금요일 연차 신청해줘">다음 주 금요일 신청</button><button type="button" data-prompt="정우성 팀장님 연차 몇 개 남았어?">권한 확인</button></div>
+        <form id="chat-form" class="composer"><input id="prompt" autocomplete="off" maxlength="2000" placeholder="예: 다음 주 금요일 연차 신청해줘" aria-label="질문 입력"><button id="send" type="submit">보내기</button></form>
+      </section>
+      <aside class="side-panel" aria-label="연차 및 도구 현황">
+        <section class="card"><div class="card-head"><span class="panel-kicker">BALANCE</span><h2>내 연차 현황</h2></div><div class="balance-main"><strong id="remaining">—</strong><span>일 남음</span></div><div class="stats"><div><span>총 연차</span><b id="total">—</b></div><div><span>사용</span><b id="used">—</b></div><div><span>대기 중</span><b id="pending">—</b></div><div><span>신청 가능</span><b id="available">—</b></div></div></section>
+        <section class="card"><div class="card-head"><span class="panel-kicker">REQUESTS</span><h2>신청 내역</h2></div><div id="requests" class="request-list">불러오는 중…</div></section>
+        <section class="card tools-card"><div class="card-head"><span class="panel-kicker">TRACE</span><h2>이번 답변의 도구</h2></div><div id="steps" class="step-list"><p class="empty">아직 호출된 도구가 없어.</p></div></section>
+      </aside>
+    </main>
+    <footer>직원 선택은 권한 구조 시연용이야. 실제 로그인 인증을 대신하지 않아.</footer>
+  </div>
+</body>
+</html>
