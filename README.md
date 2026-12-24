@@ -47,7 +47,7 @@ B는 날짜가 숫자로 적혀 있거나 `이번 주/다음 주 X요일`, `오�
 - **정답표에 고칠 곳이 있다.** H27은 2027-01-01 접수를 정답으로 두었지만 신정은 공휴일이다. 공휴일 목록에 2026-12-25만 있어 생긴 문제다. H07("낼모레…")은 날짜가 분명해 신청으로 볼 여지도 있다. 결과를 본 뒤 정답을 바꾸지 않고 그대로 집계했다.
 - **답변 문장은 사람이 채점하지 않았다.** 필수 문구 자동 검사는 V1 6건, V2 13건, V3 10건, B 25건에서 실패했다. 표현만 다른 답도 실패로 셀 수 있어 품질 순위로 쓰지 않는다.
 - **이 홀드아웃은 이미 분석했다.** 다음 개선은 새 문항으로 평가해야 한다.
-- 원시 결과(`results/`)는 저장소에 넣지 않았다. 문항과 정답은 [`tests/holdout.json`](tests/holdout.json)에, 실행 방법은 [코드 동결 비교 실험](#코드-동결-비교-실험)에 있다.
+- 문항별 결과 360건은 [`docs/holdout_outcomes.csv`](docs/holdout_outcomes.csv)에 있고, `test_outcomes.py`가 위 표의 수치와 맞는지 검사한다. 답변 전문이 담긴 원시 결과(`results/`)는 저장소에 넣지 않았다. 문항과 정답은 [`tests/holdout.json`](tests/holdout.json)에, 실행 방법은 [코드 동결 비교 실험](#코드-동결-비교-실험)에 있다.
 
 ## 구조
 
@@ -174,7 +174,7 @@ node tools/test_validate.js
 node tools/test_scope_gate.js
 node tools/test_identity_response.js
 node tools/test_confirm_request.js
-python3 -W ignore -m unittest test_answer_eval.py test_deploy_confirm.py
+python3 -W ignore -m unittest test_answer_eval.py test_deploy_confirm.py test_outcomes.py
 python3 deploy.py --variant V3
 python3 deploy_b.py
 python3 run_eval.py --cases dev --variant V3 --smoke

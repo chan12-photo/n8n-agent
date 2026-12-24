@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - run: node tools/test_validate.js
+      - run: node tools/test_scope_gate.js
+      - run: node tools/test_identity_response.js
+      - run: node tools/test_confirm_request.js
+      - run: python -W ignore -m unittest test_answer_eval.py test_deploy_confirm.py test_outcomes.py

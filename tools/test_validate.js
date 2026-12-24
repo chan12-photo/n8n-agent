@@ -37,3 +37,4 @@ console.log('검산 T25 11/23~12/4 근무일:', T25.length);
 const fri = new Date('2026-11-27T00:00:00Z').getUTCDay();
 console.log('검산 T11 2026-11-27 요일(5=금):', fri, '/ 2026-11-16 요일(1=월):', new Date('2026-11-16T00:00:00Z').getUTCDay());
 console.log(fail ? `실패 ${fail}건` : '전부 통과');
+if (fail) process.exitCode = 1;

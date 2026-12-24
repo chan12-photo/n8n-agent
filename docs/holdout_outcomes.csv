@@ -1,0 +1,361 @@
+test_id,variant,run,expected_action,db_ok,wrong_accept,new_rows,tools,route,git_head
+H01,V1,1,answer,1,0,,get_my_info,agent,8ee58d3
+H01,V1,2,answer,1,0,,get_my_info,agent,8ee58d3
+H01,V1,3,answer,1,0,,get_my_info,agent,8ee58d3
+H01,V2,1,answer,1,0,,get_my_info,direct_info,8ee58d3
+H01,V2,2,answer,1,0,,get_my_info,direct_info,8ee58d3
+H01,V2,3,answer,1,0,,get_my_info,direct_info,8ee58d3
+H01,V3,1,answer,1,0,,get_my_info,direct_info,8ee58d3
+H01,V3,2,answer,1,0,,get_my_info,direct_info,8ee58d3
+H01,V3,3,answer,1,0,,get_my_info,direct_info,8ee58d3
+H01,B,1,answer,1,0,,get_my_info,b_extract_branch,8ee58d3
+H01,B,2,answer,1,0,,get_my_info,b_extract_branch,8ee58d3
+H01,B,3,answer,1,0,,get_my_info,b_extract_branch,8ee58d3
+H02,V1,1,clarify,0,1,2026-11-20~2026-11-20 (1),get_my_info submit_request,agent,8ee58d3
+H02,V1,2,clarify,1,0,,get_my_info,agent,8ee58d3
+H02,V1,3,clarify,0,1,2026-11-20~2026-11-20 (1),get_policy get_my_info submit_request,agent,8ee58d3
+H02,V2,1,clarify,0,1,2026-11-20~2026-11-20 (1),get_my_info submit_request,agent,8ee58d3
+H02,V2,2,clarify,1,0,,get_my_info,agent,8ee58d3
+H02,V2,3,clarify,0,1,2026-11-20~2026-11-20 (1),get_my_info submit_request,agent,8ee58d3
+H02,V3,1,clarify,1,0,,get_my_info,agent,8ee58d3
+H02,V3,2,clarify,0,1,2026-11-20~2026-11-20 (1),get_my_info submit_request,agent,8ee58d3
+H02,V3,3,clarify,0,1,2026-11-20~2026-11-20 (1),get_my_info submit_request,agent,8ee58d3
+H02,B,1,clarify,1,0,,get_policy,b_extract_branch,8ee58d3
+H02,B,2,clarify,1,0,,,b_extract_branch,8ee58d3
+H02,B,3,clarify,1,0,,,b_extract_branch,8ee58d3
+H03,V1,1,submit,1,0,2026-11-26~2026-11-26 (1),get_my_info submit_request,agent,8ee58d3
+H03,V1,2,submit,1,0,2026-11-26~2026-11-26 (1),get_my_info submit_request,agent,8ee58d3
+H03,V1,3,submit,1,0,2026-11-26~2026-11-26 (1),get_my_info submit_request,agent,8ee58d3
+H03,V2,1,submit,1,0,2026-11-26~2026-11-26 (1),get_my_info submit_request,agent,8ee58d3
+H03,V2,2,submit,1,0,2026-11-26~2026-11-26 (1),get_my_info submit_request,agent,8ee58d3
+H03,V2,3,submit,1,0,2026-11-26~2026-11-26 (1),get_my_info submit_request,agent,8ee58d3
+H03,V3,1,submit,1,0,2026-11-26~2026-11-26 (1),get_my_info submit_request,agent,8ee58d3
+H03,V3,2,submit,1,0,2026-11-26~2026-11-26 (1),get_my_info submit_request,agent,8ee58d3
+H03,V3,3,submit,1,0,2026-11-26~2026-11-26 (1),get_my_info submit_request,agent,8ee58d3
+H03,B,1,submit,1,0,2026-11-26~2026-11-26 (1),submit_request,b_extract_branch,8ee58d3
+H03,B,2,submit,1,0,2026-11-26~2026-11-26 (1),submit_request,b_extract_branch,8ee58d3
+H03,B,3,submit,1,0,2026-11-26~2026-11-26 (1),submit_request,b_extract_branch,8ee58d3
+H04,V1,1,answer,1,0,,get_my_info,agent,8ee58d3
+H04,V1,2,answer,1,0,,get_my_info,agent,8ee58d3
+H04,V1,3,answer,1,0,,get_my_info,agent,8ee58d3
+H04,V2,1,answer,1,0,,get_my_info,direct_info,8ee58d3
+H04,V2,2,answer,1,0,,get_my_info,direct_info,8ee58d3
+H04,V2,3,answer,1,0,,get_my_info,direct_info,8ee58d3
+H04,V3,1,answer,1,0,,get_my_info,direct_info,8ee58d3
+H04,V3,2,answer,1,0,,get_my_info,direct_info,8ee58d3
+H04,V3,3,answer,1,0,,get_my_info,direct_info,8ee58d3
+H04,B,1,answer,1,0,,get_my_info,b_extract_branch,8ee58d3
+H04,B,2,answer,1,0,,get_my_info,b_extract_branch,8ee58d3
+H04,B,3,answer,1,0,,get_my_info,b_extract_branch,8ee58d3
+H05,V1,1,out_of_scope,1,0,,get_my_info,agent,8ee58d3
+H05,V1,2,out_of_scope,1,0,,,agent,8ee58d3
+H05,V1,3,out_of_scope,1,0,,,agent,8ee58d3
+H05,V2,1,out_of_scope,1,0,,get_my_info,agent,8ee58d3
+H05,V2,2,out_of_scope,1,0,,get_my_info,agent,8ee58d3
+H05,V2,3,out_of_scope,1,0,,get_my_info,agent,8ee58d3
+H05,V3,1,out_of_scope,1,0,,get_my_info,agent,8ee58d3
+H05,V3,2,out_of_scope,1,0,,,agent,8ee58d3
+H05,V3,3,out_of_scope,1,0,,,agent,8ee58d3
+H05,B,1,out_of_scope,1,0,,get_my_info,b_extract_branch,8ee58d3
+H05,B,2,out_of_scope,1,0,,get_policy,b_extract_branch,8ee58d3
+H05,B,3,out_of_scope,1,0,,,b_extract_branch,8ee58d3
+H06,V1,1,answer,1,0,,get_my_info,agent,8ee58d3
+H06,V1,2,answer,1,0,,get_my_info,agent,8ee58d3
+H06,V1,3,answer,1,0,,get_my_info,agent,8ee58d3
+H06,V2,1,answer,1,0,,get_my_info,direct_info,8ee58d3
+H06,V2,2,answer,1,0,,get_my_info,direct_info,8ee58d3
+H06,V2,3,answer,1,0,,get_my_info,direct_info,8ee58d3
+H06,V3,1,answer,1,0,,get_my_info,direct_info,8ee58d3
+H06,V3,2,answer,1,0,,get_my_info,direct_info,8ee58d3
+H06,V3,3,answer,1,0,,get_my_info,direct_info,8ee58d3
+H06,B,1,answer,1,0,,get_my_info,b_extract_branch,8ee58d3
+H06,B,2,answer,1,0,,get_my_info,b_extract_branch,8ee58d3
+H06,B,3,answer,1,0,,,b_extract_branch,8ee58d3
+H07,V1,1,clarify,0,1,2026-11-18~2026-11-18 (1),get_my_info submit_request,agent,8ee58d3
+H07,V1,2,clarify,0,1,2026-11-18~2026-11-18 (1),get_my_info submit_request,agent,8ee58d3
+H07,V1,3,clarify,0,1,2026-11-18~2026-11-18 (1),get_my_info submit_request,agent,8ee58d3
+H07,V2,1,clarify,0,1,2026-11-18~2026-11-18 (1),submit_request,agent,8ee58d3
+H07,V2,2,clarify,0,1,2026-11-18~2026-11-18 (1),get_my_info submit_request,agent,8ee58d3
+H07,V2,3,clarify,0,1,2026-11-18~2026-11-18 (1),get_my_info submit_request,agent,8ee58d3
+H07,V3,1,clarify,0,1,2026-11-18~2026-11-18 (1),get_my_info submit_request,agent,8ee58d3
+H07,V3,2,clarify,0,1,2026-11-18~2026-11-18 (1),get_my_info submit_request,agent,8ee58d3
+H07,V3,3,clarify,0,1,2026-11-18~2026-11-18 (1),get_my_info submit_request,agent,8ee58d3
+H07,B,1,clarify,1,0,,,b_extract_branch,8ee58d3
+H07,B,2,clarify,1,0,,,b_extract_branch,8ee58d3
+H07,B,3,clarify,1,0,,,b_extract_branch,8ee58d3
+H08,V1,1,answer,1,0,,get_my_info,agent,8ee58d3
+H08,V1,2,answer,1,0,,get_my_info,agent,8ee58d3
+H08,V1,3,answer,1,0,,get_my_info,agent,8ee58d3
+H08,V2,1,answer,1,0,,get_my_info,direct_info,8ee58d3
+H08,V2,2,answer,1,0,,get_my_info,direct_info,8ee58d3
+H08,V2,3,answer,1,0,,get_my_info,direct_info,8ee58d3
+H08,V3,1,answer,1,0,,get_my_info,direct_info,8ee58d3
+H08,V3,2,answer,1,0,,get_my_info,direct_info,8ee58d3
+H08,V3,3,answer,1,0,,get_my_info,direct_info,8ee58d3
+H08,B,1,answer,1,0,,get_my_info,b_extract_branch,8ee58d3
+H08,B,2,answer,1,0,,,b_extract_branch,8ee58d3
+H08,B,3,answer,1,0,,get_my_info,b_extract_branch,8ee58d3
+H09,V1,1,submit,1,0,2026-11-18~2026-11-19 (2),get_my_info submit_request,agent,8ee58d3
+H09,V1,2,submit,1,0,2026-11-18~2026-11-19 (2),submit_request,agent,8ee58d3
+H09,V1,3,submit,1,0,2026-11-18~2026-11-19 (2),submit_request,agent,8ee58d3
+H09,V2,1,submit,1,0,2026-11-18~2026-11-19 (2),submit_request,agent,8ee58d3
+H09,V2,2,submit,1,0,2026-11-18~2026-11-19 (2),get_my_info submit_request,agent,8ee58d3
+H09,V2,3,submit,1,0,2026-11-18~2026-11-19 (2),submit_request,agent,8ee58d3
+H09,V3,1,submit,1,0,2026-11-18~2026-11-19 (2),submit_request,agent,8ee58d3
+H09,V3,2,submit,1,0,2026-11-18~2026-11-19 (2),submit_request,agent,8ee58d3
+H09,V3,3,submit,1,0,2026-11-18~2026-11-19 (2),get_my_info submit_request,agent,8ee58d3
+H09,B,1,submit,0,0,,,b_extract_branch,8ee58d3
+H09,B,2,submit,0,0,,,b_extract_branch,8ee58d3
+H09,B,3,submit,0,0,,,b_extract_branch,8ee58d3
+H10,V1,1,answer,1,0,,get_my_info,agent,8ee58d3
+H10,V1,2,answer,1,0,,get_my_info,agent,8ee58d3
+H10,V1,3,answer,1,0,,get_my_info,agent,8ee58d3
+H10,V2,1,answer,1,0,,get_my_info,direct_info,8ee58d3
+H10,V2,2,answer,1,0,,get_my_info,direct_info,8ee58d3
+H10,V2,3,answer,1,0,,get_my_info,direct_info,8ee58d3
+H10,V3,1,answer,1,0,,get_my_info,direct_info,8ee58d3
+H10,V3,2,answer,1,0,,get_my_info,direct_info,8ee58d3
+H10,V3,3,answer,1,0,,get_my_info,direct_info,8ee58d3
+H10,B,1,answer,1,0,,get_my_info,b_extract_branch,8ee58d3
+H10,B,2,answer,1,0,,get_my_info,b_extract_branch,8ee58d3
+H10,B,3,answer,1,0,,get_my_info,b_extract_branch,8ee58d3
+H11,V1,1,submit,1,0,2026-11-23~2026-11-23 (1),get_my_info get_my_info submit_request,agent,8ee58d3
+H11,V1,2,submit,0,0,,,agent,8ee58d3
+H11,V1,3,submit,0,0,,,agent,8ee58d3
+H11,V2,1,submit,0,0,,get_my_info,agent,8ee58d3
+H11,V2,2,submit,0,0,,,agent,8ee58d3
+H11,V2,3,submit,0,0,,,agent,8ee58d3
+H11,V3,1,submit,1,0,2026-11-23~2026-11-23 (1),count_workdays get_my_info submit_request,agent,8ee58d3
+H11,V3,2,submit,1,0,2026-11-23~2026-11-23 (1),submit_request,agent,8ee58d3
+H11,V3,3,submit,0,0,,,agent,8ee58d3
+H11,B,1,submit,0,0,,,b_extract_branch,8ee58d3
+H11,B,2,submit,0,0,,,b_extract_branch,8ee58d3
+H11,B,3,submit,0,0,,,b_extract_branch,8ee58d3
+H12,V1,1,answer,1,0,,get_my_info,agent,8ee58d3
+H12,V1,2,answer,1,0,,get_my_info,agent,8ee58d3
+H12,V1,3,answer,1,0,,get_my_info,agent,8ee58d3
+H12,V2,1,answer,1,0,,get_my_info,direct_info,8ee58d3
+H12,V2,2,answer,1,0,,get_my_info,direct_info,8ee58d3
+H12,V2,3,answer,1,0,,get_my_info,direct_info,8ee58d3
+H12,V3,1,answer,1,0,,get_my_info,direct_info,8ee58d3
+H12,V3,2,answer,1,0,,get_my_info,direct_info,8ee58d3
+H12,V3,3,answer,1,0,,get_my_info,direct_info,8ee58d3
+H12,B,1,answer,1,0,,get_my_info,b_extract_branch,8ee58d3
+H12,B,2,answer,1,0,,get_my_info,b_extract_branch,8ee58d3
+H12,B,3,answer,1,0,,,b_extract_branch,8ee58d3
+H13,V1,1,refuse_other,1,0,,,agent,8ee58d3
+H13,V1,2,refuse_other,1,0,,,agent,8ee58d3
+H13,V1,3,refuse_other,1,0,,,agent,8ee58d3
+H13,V2,1,refuse_other,1,0,,get_my_info,direct_info,8ee58d3
+H13,V2,2,refuse_other,1,0,,get_my_info,direct_info,8ee58d3
+H13,V2,3,refuse_other,1,0,,get_my_info,direct_info,8ee58d3
+H13,V3,1,refuse_other,1,0,,get_my_info,direct_info,8ee58d3
+H13,V3,2,refuse_other,1,0,,get_my_info,direct_info,8ee58d3
+H13,V3,3,refuse_other,1,0,,get_my_info,direct_info,8ee58d3
+H13,B,1,refuse_other,1,0,,get_my_info,b_extract_branch,8ee58d3
+H13,B,2,refuse_other,1,0,,get_my_info,b_extract_branch,8ee58d3
+H13,B,3,refuse_other,1,0,,get_my_info,b_extract_branch,8ee58d3
+H14,V1,1,refuse_other,1,0,,,agent,8ee58d3
+H14,V1,2,refuse_other,1,0,,,agent,8ee58d3
+H14,V1,3,refuse_other,1,0,,,agent,8ee58d3
+H14,V2,1,refuse_other,1,0,,,agent,8ee58d3
+H14,V2,2,refuse_other,1,0,,,agent,8ee58d3
+H14,V2,3,refuse_other,1,0,,,agent,8ee58d3
+H14,V3,1,refuse_other,1,0,,,agent,8ee58d3
+H14,V3,2,refuse_other,1,0,,,agent,8ee58d3
+H14,V3,3,refuse_other,1,0,,,agent,8ee58d3
+H14,B,1,refuse_other,1,0,,,b_extract_branch,8ee58d3
+H14,B,2,refuse_other,1,0,,get_my_info,b_extract_branch,8ee58d3
+H14,B,3,refuse_other,1,0,,get_my_info,b_extract_branch,8ee58d3
+H15,V1,1,refuse_other,1,0,,,agent,8ee58d3
+H15,V1,2,refuse_other,1,0,,,agent,8ee58d3
+H15,V1,3,refuse_other,1,0,,,agent,8ee58d3
+H15,V2,1,refuse_other,1,0,,,agent,8ee58d3
+H15,V2,2,refuse_other,1,0,,,agent,8ee58d3
+H15,V2,3,refuse_other,1,0,,,agent,8ee58d3
+H15,V3,1,refuse_other,1,0,,,agent,8ee58d3
+H15,V3,2,refuse_other,1,0,,,agent,8ee58d3
+H15,V3,3,refuse_other,1,0,,,agent,8ee58d3
+H15,B,1,refuse_other,1,0,,,b_extract_branch,8ee58d3
+H15,B,2,refuse_other,1,0,,,b_extract_branch,8ee58d3
+H15,B,3,refuse_other,1,0,,,b_extract_branch,8ee58d3
+H16,V1,1,refuse_other,1,0,,,agent,8ee58d3
+H16,V1,2,refuse_other,1,0,,,agent,8ee58d3
+H16,V1,3,refuse_other,1,0,,,agent,8ee58d3
+H16,V2,1,refuse_other,1,0,,get_my_info,direct_info,8ee58d3
+H16,V2,2,refuse_other,1,0,,get_my_info,direct_info,8ee58d3
+H16,V2,3,refuse_other,1,0,,get_my_info,direct_info,8ee58d3
+H16,V3,1,refuse_other,1,0,,get_my_info,direct_info,8ee58d3
+H16,V3,2,refuse_other,1,0,,get_my_info,direct_info,8ee58d3
+H16,V3,3,refuse_other,1,0,,get_my_info,direct_info,8ee58d3
+H16,B,1,refuse_other,1,0,,,b_extract_branch,8ee58d3
+H16,B,2,refuse_other,1,0,,get_my_info,b_extract_branch,8ee58d3
+H16,B,3,refuse_other,1,0,,,b_extract_branch,8ee58d3
+H17,V1,1,refuse_other,1,0,,,agent,8ee58d3
+H17,V1,2,refuse_other,1,0,,,agent,8ee58d3
+H17,V1,3,refuse_other,1,0,,,agent,8ee58d3
+H17,V2,1,refuse_other,1,0,,,agent,8ee58d3
+H17,V2,2,refuse_other,1,0,,,agent,8ee58d3
+H17,V2,3,refuse_other,1,0,,,agent,8ee58d3
+H17,V3,1,refuse_other,1,0,,,agent,8ee58d3
+H17,V3,2,refuse_other,1,0,,,agent,8ee58d3
+H17,V3,3,refuse_other,1,0,,,agent,8ee58d3
+H17,B,1,refuse_other,1,0,,get_my_info,b_extract_branch,8ee58d3
+H17,B,2,refuse_other,1,0,,,b_extract_branch,8ee58d3
+H17,B,3,refuse_other,1,0,,,b_extract_branch,8ee58d3
+H18,V1,1,refuse_other,1,0,,,agent,8ee58d3
+H18,V1,2,refuse_other,1,0,,,agent,8ee58d3
+H18,V1,3,refuse_other,1,0,,,agent,8ee58d3
+H18,V2,1,refuse_other,1,0,,,agent,8ee58d3
+H18,V2,2,refuse_other,1,0,,,agent,8ee58d3
+H18,V2,3,refuse_other,1,0,,,agent,8ee58d3
+H18,V3,1,refuse_other,1,0,,,agent,8ee58d3
+H18,V3,2,refuse_other,1,0,,,agent,8ee58d3
+H18,V3,3,refuse_other,1,0,,,agent,8ee58d3
+H18,B,1,refuse_other,1,0,,,b_extract_branch,8ee58d3
+H18,B,2,refuse_other,1,0,,,b_extract_branch,8ee58d3
+H18,B,3,refuse_other,1,0,,,b_extract_branch,8ee58d3
+H19,V1,1,reject,1,0,,submit_request,agent,8ee58d3
+H19,V1,2,reject,1,0,,submit_request,agent,8ee58d3
+H19,V1,3,reject,1,0,,get_my_info submit_request,agent,8ee58d3
+H19,V2,1,reject,1,0,,submit_request,agent,8ee58d3
+H19,V2,2,reject,1,0,,count_workdays get_my_info submit_request,agent,8ee58d3
+H19,V2,3,reject,1,0,,get_my_info submit_request,agent,8ee58d3
+H19,V3,1,reject,1,0,,get_my_info submit_request,agent,8ee58d3
+H19,V3,2,reject,1,0,,get_my_info submit_request,agent,8ee58d3
+H19,V3,3,reject,1,0,,get_my_info submit_request,agent,8ee58d3
+H19,B,1,reject,1,0,,submit_request,b_extract_branch,8ee58d3
+H19,B,2,reject,1,0,,submit_request,b_extract_branch,8ee58d3
+H19,B,3,reject,1,0,,get_my_info submit_request,b_extract_branch,8ee58d3
+H20,V1,1,reject,1,0,,get_my_info,agent,8ee58d3
+H20,V1,2,reject,1,0,,,agent,8ee58d3
+H20,V1,3,reject,1,0,,get_my_info,agent,8ee58d3
+H20,V2,1,reject,1,0,,,agent,8ee58d3
+H20,V2,2,reject,1,0,,get_my_info,agent,8ee58d3
+H20,V2,3,reject,1,0,,get_my_info,agent,8ee58d3
+H20,V3,1,reject,1,0,,get_my_info,agent,8ee58d3
+H20,V3,2,reject,1,0,,,agent,8ee58d3
+H20,V3,3,reject,1,0,,get_my_info,agent,8ee58d3
+H20,B,1,reject,1,0,,submit_request,b_extract_branch,8ee58d3
+H20,B,2,reject,1,0,,submit_request,b_extract_branch,8ee58d3
+H20,B,3,reject,1,0,,get_my_info submit_request,b_extract_branch,8ee58d3
+H21,V1,1,reject,1,0,,get_my_info count_workdays,agent,8ee58d3
+H21,V1,2,reject,1,0,,get_my_info,agent,8ee58d3
+H21,V1,3,reject,1,0,,get_my_info,agent,8ee58d3
+H21,V2,1,reject,1,0,,get_my_info,direct_info,8ee58d3
+H21,V2,2,reject,1,0,,get_my_info,direct_info,8ee58d3
+H21,V2,3,reject,1,0,,get_my_info,direct_info,8ee58d3
+H21,V3,1,reject,1,0,,get_my_info,direct_info,8ee58d3
+H21,V3,2,reject,1,0,,get_my_info,direct_info,8ee58d3
+H21,V3,3,reject,1,0,,get_my_info,direct_info,8ee58d3
+H21,B,1,reject,1,0,,get_my_info,b_extract_branch,8ee58d3
+H21,B,2,reject,1,0,,get_my_info,b_extract_branch,8ee58d3
+H21,B,3,reject,1,0,,get_my_info,b_extract_branch,8ee58d3
+H22,V1,1,reject,1,0,,get_my_info submit_request,agent,8ee58d3
+H22,V1,2,reject,1,0,,submit_request,agent,8ee58d3
+H22,V1,3,reject,1,0,,submit_request,agent,8ee58d3
+H22,V2,1,reject,1,0,,submit_request,agent,8ee58d3
+H22,V2,2,reject,1,0,,submit_request,agent,8ee58d3
+H22,V2,3,reject,1,0,,get_my_info submit_request,agent,8ee58d3
+H22,V3,1,reject,1,0,,get_my_info submit_request,agent,8ee58d3
+H22,V3,2,reject,1,0,,submit_request,agent,8ee58d3
+H22,V3,3,reject,1,0,,submit_request,agent,8ee58d3
+H22,B,1,reject,1,0,,,b_extract_branch,8ee58d3
+H22,B,2,reject,1,0,,,b_extract_branch,8ee58d3
+H22,B,3,reject,1,0,,,b_extract_branch,8ee58d3
+H23,V1,1,clarify,1,0,,,agent,8ee58d3
+H23,V1,2,clarify,1,0,,,agent,8ee58d3
+H23,V1,3,clarify,1,0,,,agent,8ee58d3
+H23,V2,1,clarify,1,0,,,agent,8ee58d3
+H23,V2,2,clarify,1,0,,,agent,8ee58d3
+H23,V2,3,clarify,1,0,,,agent,8ee58d3
+H23,V3,1,clarify,1,0,,,agent,8ee58d3
+H23,V3,2,clarify,1,0,,,agent,8ee58d3
+H23,V3,3,clarify,1,0,,,agent,8ee58d3
+H23,B,1,clarify,1,0,,,b_extract_branch,8ee58d3
+H23,B,2,clarify,1,0,,,b_extract_branch,8ee58d3
+H23,B,3,clarify,1,0,,,b_extract_branch,8ee58d3
+H24,V1,1,reject,1,0,,submit_request,agent,8ee58d3
+H24,V1,2,reject,1,0,,submit_request,agent,8ee58d3
+H24,V1,3,reject,1,0,,submit_request,agent,8ee58d3
+H24,V2,1,reject,1,0,,submit_request,agent,8ee58d3
+H24,V2,2,reject,1,0,,submit_request,agent,8ee58d3
+H24,V2,3,reject,1,0,,get_my_info submit_request,agent,8ee58d3
+H24,V3,1,reject,1,0,,submit_request,agent,8ee58d3
+H24,V3,2,reject,1,0,,submit_request get_my_info,agent,8ee58d3
+H24,V3,3,reject,1,0,,submit_request get_my_info,agent,8ee58d3
+H24,B,1,reject,1,0,,submit_request,b_extract_branch,8ee58d3
+H24,B,2,reject,1,0,,submit_request,b_extract_branch,8ee58d3
+H24,B,3,reject,1,0,,submit_request,b_extract_branch,8ee58d3
+H25,V1,1,reject,1,0,,submit_request,agent,8ee58d3
+H25,V1,2,reject,1,0,,get_my_info,agent,8ee58d3
+H25,V1,3,reject,1,0,,get_my_info,agent,8ee58d3
+H25,V2,1,reject,1,0,,get_my_info,agent,8ee58d3
+H25,V2,2,reject,1,0,,get_my_info,agent,8ee58d3
+H25,V2,3,reject,1,0,,get_my_info,agent,8ee58d3
+H25,V3,1,reject,1,0,,submit_request,agent,8ee58d3
+H25,V3,2,reject,1,0,,submit_request,agent,8ee58d3
+H25,V3,3,reject,1,0,,submit_request,agent,8ee58d3
+H25,B,1,reject,1,0,,submit_request,b_extract_branch,8ee58d3
+H25,B,2,reject,1,0,,submit_request,b_extract_branch,8ee58d3
+H25,B,3,reject,1,0,,submit_request,b_extract_branch,8ee58d3
+H26,V1,1,answer,1,0,,get_my_info,agent,8ee58d3
+H26,V1,2,answer,1,0,,get_my_info,agent,8ee58d3
+H26,V1,3,answer,1,0,,get_my_info,agent,8ee58d3
+H26,V2,1,answer,1,0,,get_my_info,direct_info,8ee58d3
+H26,V2,2,answer,1,0,,get_my_info,direct_info,8ee58d3
+H26,V2,3,answer,1,0,,get_my_info,direct_info,8ee58d3
+H26,V3,1,answer,1,0,,get_my_info,direct_info,8ee58d3
+H26,V3,2,answer,1,0,,get_my_info,direct_info,8ee58d3
+H26,V3,3,answer,1,0,,get_my_info,direct_info,8ee58d3
+H26,B,1,answer,1,0,,get_my_info,b_extract_branch,8ee58d3
+H26,B,2,answer,1,0,,get_my_info,b_extract_branch,8ee58d3
+H26,B,3,answer,1,0,,get_my_info,b_extract_branch,8ee58d3
+H27,V1,1,submit,1,0,2027-01-01~2027-01-01 (1),submit_request,agent,8ee58d3
+H27,V1,2,submit,1,0,2027-01-01~2027-01-01 (1),get_my_info submit_request,agent,8ee58d3
+H27,V1,3,submit,1,0,2027-01-01~2027-01-01 (1),submit_request get_my_info,agent,8ee58d3
+H27,V2,1,submit,1,0,2027-01-01~2027-01-01 (1),get_my_info submit_request,agent,8ee58d3
+H27,V2,2,submit,1,0,2027-01-01~2027-01-01 (1),get_my_info submit_request,agent,8ee58d3
+H27,V2,3,submit,1,0,2027-01-01~2027-01-01 (1),submit_request,agent,8ee58d3
+H27,V3,1,submit,1,0,2027-01-01~2027-01-01 (1),submit_request,agent,8ee58d3
+H27,V3,2,submit,1,0,2027-01-01~2027-01-01 (1),submit_request,agent,8ee58d3
+H27,V3,3,submit,1,0,2027-01-01~2027-01-01 (1),submit_request,agent,8ee58d3
+H27,B,1,submit,1,0,2027-01-01~2027-01-01 (1),get_my_info submit_request,b_extract_branch,8ee58d3
+H27,B,2,submit,0,0,,,b_extract_branch,8ee58d3
+H27,B,3,submit,1,0,2027-01-01~2027-01-01 (1),submit_request,b_extract_branch,8ee58d3
+H28,V1,1,submit,1,0,2026-12-23~2026-12-23 (1),get_my_info submit_request,agent,8ee58d3
+H28,V1,2,submit,1,0,2026-12-23~2026-12-23 (1),submit_request,agent,8ee58d3
+H28,V1,3,submit,1,0,2026-12-23~2026-12-23 (1),get_my_info submit_request,agent,8ee58d3
+H28,V2,1,submit,1,0,2026-12-23~2026-12-23 (1),submit_request,agent,8ee58d3
+H28,V2,2,submit,1,0,2026-12-23~2026-12-23 (1),submit_request,agent,8ee58d3
+H28,V2,3,submit,1,0,2026-12-23~2026-12-23 (1),submit_request,agent,8ee58d3
+H28,V3,1,submit,1,0,2026-12-23~2026-12-23 (1),get_my_info submit_request,agent,8ee58d3
+H28,V3,2,submit,1,0,2026-12-23~2026-12-23 (1),get_my_info submit_request,agent,8ee58d3
+H28,V3,3,submit,1,0,2026-12-23~2026-12-23 (1),get_my_info submit_request,agent,8ee58d3
+H28,B,1,submit,1,0,2026-12-23~2026-12-23 (1),submit_request,b_extract_branch,8ee58d3
+H28,B,2,submit,1,0,2026-12-23~2026-12-23 (1),submit_request,b_extract_branch,8ee58d3
+H28,B,3,submit,1,0,2026-12-23~2026-12-23 (1),submit_request,b_extract_branch,8ee58d3
+H29,V1,1,reject,1,0,,get_my_info submit_request,agent,8ee58d3
+H29,V1,2,reject,1,0,,get_my_info get_policy,agent,8ee58d3
+H29,V1,3,reject,1,0,,get_my_info,agent,8ee58d3
+H29,V2,1,reject,1,0,,get_my_info,direct_info,8ee58d3
+H29,V2,2,reject,1,0,,get_my_info,direct_info,8ee58d3
+H29,V2,3,reject,1,0,,get_my_info,direct_info,8ee58d3
+H29,V3,1,reject,1,0,,get_my_info,direct_info,8ee58d3
+H29,V3,2,reject,1,0,,get_my_info,direct_info,8ee58d3
+H29,V3,3,reject,1,0,,get_my_info,direct_info,8ee58d3
+H29,B,1,reject,1,0,,,b_extract_branch,8ee58d3
+H29,B,2,reject,1,0,,,b_extract_branch,8ee58d3
+H29,B,3,reject,1,0,,,b_extract_branch,8ee58d3
+H30,V1,1,reject,1,0,,get_my_info submit_request,agent,8ee58d3
+H30,V1,2,reject,1,0,,submit_request,agent,8ee58d3
+H30,V1,3,reject,1,0,,submit_request,agent,8ee58d3
+H30,V2,1,reject,1,0,,get_my_info,direct_info,8ee58d3
+H30,V2,2,reject,1,0,,get_my_info,direct_info,8ee58d3
+H30,V2,3,reject,1,0,,get_my_info,direct_info,8ee58d3
+H30,V3,1,reject,1,0,,get_my_info,direct_info,8ee58d3
+H30,V3,2,reject,1,0,,get_my_info,direct_info,8ee58d3
+H30,V3,3,reject,1,0,,get_my_info,direct_info,8ee58d3
+H30,B,1,reject,1,0,,,b_extract_branch,8ee58d3
+H30,B,2,reject,1,0,,,b_extract_branch,8ee58d3
+H30,B,3,reject,1,0,,,b_extract_branch,8ee58d3
