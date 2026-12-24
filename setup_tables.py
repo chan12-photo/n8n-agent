@@ -69,6 +69,12 @@ TABLES = {
                     ("days", N), ("status", S), ("created_at", S)],
         "rows": [["R0001", "E004", "2026-11-20", "2026-11-20", 1, "대기", "2026-11-10"]],
     },
+    # Append-only log of confirmation questions (V4). The highest seq per conversation is the current state.
+    "leave_confirmations": {
+        "columns": [("employee_id", S), ("session_id", S), ("state", S), ("start_date", S), ("end_date", S),
+                    ("days", N), ("base_date", S), ("user_input", S), ("seq", N)],
+        "rows": [],
+    },
     "test_cases": {
         "columns": [("test_id", S), ("type", S), ("employee_id", S), ("base_date", S), ("input", S),
                     ("expected_tools", S), ("expected_outcome", S), ("must_not", S)],
@@ -117,7 +123,8 @@ def main():
         t = api("POST", "/data-tables", {"name": name, "columns": cols})
         names = [c for c, _ in spec["columns"]]
         rows = [dict(zip(names, r)) for r in spec["rows"]]
-        api("POST", f"/data-tables/{t['id']}/rows", {"data": rows, "returnType": "count"})
+        if rows:
+            api("POST", f"/data-tables/{t['id']}/rows", {"data": rows, "returnType": "count"})
         print(f"+ {name}: 생성 완료, {len(rows)}행 입력")
     print("끝. n8n의 Overview > Data tables 에서 확인하세요.")
 
