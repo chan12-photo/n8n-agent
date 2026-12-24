@@ -51,8 +51,10 @@ def execution_after(wid,before):
         if eid and eid!=before: return api('GET',f'/executions/{eid}?includeData=true')
         time.sleep(.5)
     return None
-def call(url,case):
-    payload=json.dumps({k:case[k] for k in ('input','employee_id','base_date')}).encode()
+def call(url,case,session_id=None):
+    body={k:case[k] for k in ('input','employee_id','base_date')}
+    if session_id: body['session_id']=session_id
+    payload=json.dumps(body).encode()
     req=urllib.request.Request(url,data=payload,method='POST',headers={'Content-Type':'application/json'})
     start=time.monotonic()
     try:

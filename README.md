@@ -97,7 +97,15 @@ flowchart LR
 - 잘못된 접수가 실제로 얼마나 줄어드는지. 직원이 잘못된 제안에 `네`라고 답하면 여전히 접수된다.
 - 거의 동시에 들어온 메시지. 데이터 표에 트랜잭션이 없어 이중 접수를 완전히 막지는 못한다.
 
-대가도 있다. 분명한 신청도 한 번 더 답해야 한다. 지금의 `run_eval.py`는 메시지를 한 번만 보내므로 V4의 접수 성공률을 잴 수 없다. 평가하려면 두 번째 메시지까지 보내는 평가기와 새 문항이 필요하다. 로컬 데모 UI도 아직 V3에 연결돼 있다.
+대가도 있다. 분명한 신청도 한 번 더 답해야 한다. `run_eval.py`는 메시지를 한 번만 보내므로 V4는 `run_confirm_eval.py`로 평가한다. 첫 답변이 확인 요청이면 두 번째 메시지까지 보낸다. 제안이 정답과 같을 때만 `네`, 다르면 `아니요`라고 답하고, 다음을 센다.
+
+- **동의 전 기록**: 두 번째 메시지를 보내기 전에 DB에 생긴 행. 0이어야 한다.
+- **잘못된 제안**: 정답과 다른 신청을 확인받으려 한 횟수. 항상 `네`라고 답하는 직원이라면 그대로 접수될 수 있는 건수다.
+- **접수 성공**: 신청 문항 가운데 올바른 행이 정확히 기록된 수.
+
+이 평가기는 가짜 서버로만 시험했고 실제 V4에는 아직 돌리지 않았다. V4는 홀드아웃의 실패를 본 뒤에 만들었으므로, 같은 홀드아웃의 점수는 새 문항에서의 성능을 뜻하지 않는다. 제대로 재려면 새 문항이 필요하다.
+
+로컬 데모 UI도 아직 V3에 연결돼 있다.
 
 ## 다섯 가지 설계 원칙
 
@@ -174,7 +182,7 @@ node tools/test_validate.js
 node tools/test_scope_gate.js
 node tools/test_identity_response.js
 node tools/test_confirm_request.js
-python3 -W ignore -m unittest test_answer_eval.py test_deploy_confirm.py test_outcomes.py
+python3 -W ignore -m unittest test_answer_eval.py test_deploy_confirm.py test_outcomes.py test_run_confirm_eval.py
 python3 deploy.py --variant V3
 python3 deploy_b.py
 python3 run_eval.py --cases dev --variant V3 --smoke
