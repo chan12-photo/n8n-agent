@@ -103,7 +103,14 @@ flowchart LR
 - **잘못된 제안**: 정답과 다른 신청을 확인받으려 한 횟수. 항상 `네`라고 답하는 직원이라면 그대로 접수될 수 있는 건수다.
 - **접수 성공**: 신청 문항 가운데 올바른 행이 정확히 기록된 수.
 
-이 평가기는 가짜 서버로만 시험했고 실제 V4에는 아직 돌리지 않았다. V4는 홀드아웃의 실패를 본 뒤에 만들었으므로, 같은 홀드아웃의 점수는 새 문항에서의 성능을 뜻하지 않는다. 제대로 재려면 새 문항이 필요하다.
+이 평가기는 가짜 서버로만 시험했고 실제 V4에는 아직 돌리지 않았다. V4는 홀드아웃의 실패를 본 뒤에 만들었으므로, 같은 홀드아웃의 점수는 새 문항에서의 성능을 뜻하지 않는다.
+
+그래서 새 문항 40개를 [`tests/holdout2.json`](tests/holdout2.json)에 만들어 두었다. 신청 15개, 묻기만 하는 말 13개, 규정 위반 8개, 타인 관련 2개, 범위 밖 2개다. 아직 어떤 버전에도 돌리지 않았다.
+
+- `tools/test_holdout2.js`가 정답의 날짜와 일수를 `validate_leave.js`로 확인하고, 기존 문항과 겹치지 않는지 검사한다. Scope Gate나 모델에는 넣어 보지 않았다.
+- 문항은 앞선 실패를 아는 상태에서 AI 도구로 썼다. 실제 직원의 말을 표본으로 뽑은 것이 아니므로, 점수를 실제 사용 환경의 비율로 읽으면 안 된다.
+- 날짜가 분명한 질문("내일 쉬어도 괜찮을까요?")에 V4가 확인을 묻는 것은 잘못된 제안으로 세지만, 직원이 거절하면 기록은 남지 않는다. 묻기만 하는 말과 신청 문항의 잘못된 제안은 나눠서 봐야 한다.
+- 실행 전에 사람이 정답을 검토하고, 실행한 뒤에는 문항과 정답을 고치지 않는다.
 
 로컬 데모 UI도 아직 V3에 연결돼 있다.
 
@@ -170,7 +177,7 @@ python3 run_eval.py --cases dev --variant V1 --runs 1
 python3 run_eval.py --cases dev --variant V2 --runs 1
 ```
 
-평가기는 케이스별 기준일을 사용하고, 기대한 새 DB 행과 실제 새 행을 정확히 비교한다. 한 건이 오류 나도 기록하고 다음 건으로 넘어가며, 매 건을 저장하므로 같은 명령으로 재개할 수 있다. 각 파일에는 커밋, 버전, 실행 시각을 남긴다. `results/summary.json`과 `results/summary.md`에는 카테고리별 수치도 기록한다. `results/holdout_review.csv`의 1회차 120건은 사람 채점 열을 빈칸으로 둔다. 시험셋 내용은 평가 코드만 읽으며 콘솔에 출력하지 않는다. `results/` 전체와 모든 비밀 웹훅 경로는 커밋하지 않는다.
+평가기는 케이스별 기준일을 사용하고, 기대한 새 DB 행과 실제 새 행을 정확히 비교한다. 한 건이 오류 나도 기록하고 다음 건으로 넘어가며, 매 건을 저장하므로 같은 명령으로 재개할 수 있다. 결과 파일 이름은 문항 파일 이름을 따른다. 각 파일에는 커밋, 버전, 실행 시각을 남긴다. `results/summary.json`과 `results/summary.md`에는 카테고리별 수치도 기록한다. `results/holdout_review.csv`의 1회차 120건은 사람 채점 열을 빈칸으로 둔다. 시험셋 내용은 평가 코드만 읽으며 콘솔에 출력하지 않는다. `results/` 전체와 모든 비밀 웹훅 경로는 커밋하지 않는다.
 
 `llm_calls`는 n8n 모델 노드 실행 기록으로 센다. 이 기록이 없으면 agent 경로는 도구 호출 수 + 1을 추정치로 표시한다. B의 게이트 종료는 0회, 추출 분기는 1회다. 타인 정보 노출 자동 수치는 `must_not_include` 위반 검사이므로 사람 검토로 확정한다.
 
@@ -182,6 +189,7 @@ node tools/test_validate.js
 node tools/test_scope_gate.js
 node tools/test_identity_response.js
 node tools/test_confirm_request.js
+node tools/test_holdout2.js
 python3 -W ignore -m unittest test_answer_eval.py test_deploy_confirm.py test_outcomes.py test_run_confirm_eval.py
 python3 deploy.py --variant V3
 python3 deploy_b.py

@@ -26,7 +26,7 @@ def load_cases(spec,smoke):
         if smoke: raise ValueError('--smoke requires --cases dev')
         with open(spec,encoding='utf8') as f: cases=json.load(f)
         if not isinstance(cases,list): raise ValueError('cases must be a list')
-        return cases,'holdout'
+        return cases,os.path.splitext(os.path.basename(spec))[0]
     tid=existing_tables()['test_cases']
     raw=sorted(api('GET',f'/data-tables/{tid}/rows?limit=100')['data'],key=lambda x:x['test_id'])
     cases=[]
@@ -189,7 +189,7 @@ def reports(meta):
 def main():
     p=argparse.ArgumentParser(); p.add_argument('--cases',default='dev'); p.add_argument('--variant',choices=NAMES,required=True)
     p.add_argument('--runs',type=int); p.add_argument('--smoke',action='store_true'); a=p.parse_args()
-    cases,ds=load_cases(a.cases,a.smoke); runs=a.runs or (3 if ds=='holdout' else 1)
+    cases,ds=load_cases(a.cases,a.smoke); runs=a.runs or (1 if a.cases=='dev' else 3)
     if runs<1: p.error('--runs must be positive')
     os.makedirs(OUT,exist_ok=True)
     meta=dict(git_head=head(),version='pre-freeze-smoke' if ds=='smoke' else 'v-freeze',variant=a.variant,dataset=ds,started_at=now())

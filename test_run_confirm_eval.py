@@ -101,6 +101,13 @@ class TwoTurnTests(unittest.TestCase):
         self.assertFalse(r['db_ok'])
         self.assertIn('HTTP 500', r['error'])
 
+    def test_each_question_file_gets_its_own_result_name(self):
+        names = {}
+        for name in ('holdout', 'holdout2'):
+            cases, names[name] = self.t.e.load_cases(str(Path(__file__).parent / 'tests' / f'{name}.json'), False)
+            self.assertTrue(cases)
+        self.assertEqual(names, {'holdout': 'holdout', 'holdout2': 'holdout2'})
+
     def test_webhook_keeps_the_session_id_the_evaluator_sends(self):
         wf = self.deploy.wf_agent('i', 's', 'c', {'id': 'c', 'name': 'c'}, variant='V3', webhook_path='x')
         js = next(n for n in wf['nodes'] if n['name'] == 'From Webhook')['parameters']['jsCode']

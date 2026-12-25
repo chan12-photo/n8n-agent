@@ -23,4 +23,5 @@ jobs:
       - run: node tools/test_scope_gate.js
       - run: node tools/test_identity_response.js
       - run: node tools/test_confirm_request.js
+      - run: node tools/test_holdout2.js
       - run: python -W ignore -m unittest test_answer_eval.py test_deploy_confirm.py test_outcomes.py test_run_confirm_eval.py
